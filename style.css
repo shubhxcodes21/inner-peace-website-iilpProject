@@ -1,0 +1,514 @@
+/* =========================================
+   1. VARIABLES: change colours and fonts here
+   ========================================= */
+:root {
+  --purple: #8e7cc3;        /* main gentle purple */
+  --purple-dark: #6a5aa0;   /* darker purple for text and hover */
+  --sage: #a8bfa5;          /* soft sage green */
+  --gold: #d9b86c;          /* warm gold accent */
+  --cream: #faf8f4;         /* page background */
+  --tint: #f1eef8;          /* light purple section background */
+  --text: #4a4458;          /* main text colour */
+  --white: #ffffff;
+
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Poppins", Arial, sans-serif;
+
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(106, 90, 160, 0.12);
+}
+
+/* =========================================
+   2. BASE STYLES
+   ========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;   /* smooth scrolling for anchor links */
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--text);
+  background: var(--cream);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  color: var(--purple-dark);
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: 2.2rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Centered content wrapper */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.narrow {
+  max-width: 750px;
+}
+
+.center {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* =========================================
+   3. HEADER AND NAVIGATION
+   ========================================= */
+.site-header {
+  position: sticky;          /* stays at top while scrolling */
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 12px rgba(106, 90, 160, 0.08);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--purple-dark);
+}
+
+.nav-list {
+  display: flex;
+  gap: 1.8rem;
+}
+
+.nav-list a {
+  font-size: 0.95rem;
+  font-weight: 400;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.nav-list a:hover {
+  color: var(--purple);
+  border-color: var(--gold);
+}
+
+/* =========================================
+   4. HERO SECTION
+   ========================================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 0 7rem;
+  /* Layered glows on top of a soft gradient */
+  background:
+    radial-gradient(circle at 20% 25%, rgba(217, 184, 108, 0.28) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(168, 191, 165, 0.45) 0%, transparent 45%),
+    linear-gradient(135deg, #e4dbf6 0%, #f7f3ea 50%, #dcebd9 100%);
+}
+
+/* Content sits above the decorations */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: fadeIn 1.6s ease-out;   /* gentle fade-in */
+}
+
+/* Glowing Om symbol that gently "breathes" */
+.hero-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 1.5rem;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--gold), var(--purple));
+  border-radius: 50%;
+  box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.45),
+              0 0 50px rgba(142, 124, 195, 0.55);
+  animation: breathe 5s ease-in-out infinite;
+}
+
+/* Small line above the heading */
+.eyebrow {
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+
+.hero h1 {
+  font-size: 4.2rem;
+  margin-bottom: 1.2rem;
+}
+
+/* Gradient-coloured word in the heading */
+.highlight {
+  font-style: italic;
+  background: linear-gradient(90deg, var(--purple), var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  max-width: 560px;
+  margin: 0 auto 2.2rem;
+  font-size: 1.2rem;
+}
+
+/* Two buttons side by side */
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Outline (secondary) button */
+.hero .btn-outline {
+  color: var(--purple-dark);
+  background: transparent;
+  border: 2px solid var(--purple);
+  box-shadow: none;
+}
+
+.hero .btn-outline:hover {
+  color: var(--white);
+  background: var(--purple);
+}
+
+/* Floating blurred circles in the background */
+.orb {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  filter: blur(6px);
+  opacity: 0.55;
+  animation: float 9s ease-in-out infinite;
+}
+
+.orb-1 {
+  top: 12%;
+  left: 8%;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, var(--purple) 0%, transparent 70%);
+}
+
+.orb-2 {
+  bottom: 22%;
+  right: 10%;
+  width: 190px;
+  height: 190px;
+  background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+  animation-delay: 2s;
+}
+
+.orb-3 {
+  top: 30%;
+  right: 22%;
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle, var(--sage) 0%, transparent 70%);
+  animation-delay: 4s;
+}
+
+/* Wave divider at the bottom of the hero */
+.hero-wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  height: 90px;
+  fill: var(--cream);               /* same as page background */
+}
+
+/* Slow up-and-down floating motion */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-25px); }
+}
+
+/* Slow glow "breathing" effect */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.07); }
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   5. BUTTONS
+   ========================================= */
+.btn {
+  display: inline-block;
+  padding: 0.9rem 2.2rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--white);
+  background: var(--purple);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: background 0.3s, transform 0.3s;
+}
+
+.btn:hover {
+  background: var(--purple-dark);
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   6. GENERAL SECTIONS
+   ========================================= */
+.section {
+  padding: 5rem 0;           /* plenty of white space */
+}
+
+.section-tint {
+  background: var(--tint);
+}
+
+.section p {
+  margin-bottom: 1.2rem;
+}
+
+/* =========================================
+   7. PRACTICE CARDS
+   ========================================= */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.card {
+  background: var(--white);
+  padding: 2.2rem 1.8rem;
+  text-align: center;
+  border-radius: var(--radius);
+  border-top: 4px solid var(--sage);
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 32px rgba(106, 90, 160, 0.2);
+}
+
+.card-icon {
+  font-size: 2.4rem;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+}
+
+.card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.card p {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   8. QUOTES
+   ========================================= */
+blockquote {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--purple-dark);
+  background: var(--white);
+  padding: 1.8rem 2rem;
+  margin-bottom: 1.5rem;
+  border-left: 5px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* =========================================
+   9. CONTACT FORM
+   ========================================= */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: var(--white);
+  padding: 2.2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.contact-form label {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--cream);
+  border: 1px solid #ddd6ee;
+  border-radius: 10px;
+  margin-bottom: 0.6rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(142, 124, 195, 0.2);
+}
+
+.contact-form .btn {
+  align-self: center;
+  margin-top: 0.8rem;
+}
+
+/* =========================================
+   10. FOOTER
+   ========================================= */
+.site-footer {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
+}
+
+.footer-note {
+  font-family: var(--font-heading);
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* =========================================
+   11. RESPONSIVE DESIGN
+   ========================================= */
+
+/* Tablets */
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: 1fr;       /* stack cards */
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .hero h1 {
+    font-size: 3.2rem;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 600px) {
+  .header-inner {
+    flex-direction: column;           /* logo above menu */
+    gap: 0.6rem;
+  }
+
+  .nav-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .hero {
+    padding: 3rem 0 6rem;
+  }
+
+  .hero-symbol {
+    width: 88px;
+    height: 88px;
+    font-size: 2.7rem;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .subtitle {
+    font-size: 1.05rem;
+  }
+
+  .orb-3 {
+    display: none;                    /* keep mobile hero clean */
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+
+  .section {
+    padding: 3.5rem 0;
+  }
+
+  blockquote {
+    font-size: 1.15rem;
+    padding: 1.4rem 1.2rem;
+  }
+
+  .contact-form {
+    padding: 1.5rem;
+  }
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inner Peace | A Calm Space for Mind and Spirit</title>
+  <meta name="description" content="A simple spiritual website about mindfulness, meditation and inner peace.">
+
+  <!-- Google Fonts: Playfair Display (headings) and Poppins (body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Link to our CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER: site name and navigation ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">Inner Peace</a>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#practices">Practices</a></li>
+          <li><a href="#quotes">Quotes</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO: first thing visitors see ===== -->
+    <section id="home" class="hero">
+
+      <!-- Decorative floating circles (pure CSS, no images) -->
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+
+      <div class="container hero-content">
+        <!-- Glowing Om symbol -->
+        <div class="hero-symbol">&#2384;</div>
+
+        <p class="eyebrow">Mindfulness &middot; Meditation &middot; Inner Peace</p>
+        <h1>Find Stillness <span class="highlight">Within</span></h1>
+        <p class="subtitle">Breathe slowly, let go gently, and return to your calm centre.</p>
+
+        <div class="hero-buttons">
+          <a href="#about" class="btn">Begin Your Journey</a>
+          <a href="#practices" class="btn btn-outline">Explore Practices</a>
+        </div>
+      </div>
+
+      <!-- Soft wave at the bottom that blends into the next section -->
+      <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,64 C240,120 480,0 720,48 C960,96 1200,110 1440,50 L1440,120 L0,120 Z"></path>
+      </svg>
+    </section>
+
+    <!-- ===== ABOUT: short introduction ===== -->
+    <section id="about" class="section">
+      <div class="container narrow">
+        <h2>About Spirituality</h2>
+        <p>
+          Spirituality is the quiet search for meaning, connection and purpose.
+          It is not tied to one path. It is a personal journey inward, toward
+          the part of you that feels peaceful and whole.
+        </p>
+        <p>
+          Mindfulness is the practice of being fully present. By noticing your
+          breath, your thoughts and the world around you without judgement,
+          you create space between yourself and daily stress.
+        </p>
+        <p>
+          Inner peace grows with small, steady steps: a few minutes of silence,
+          a kind thought, a grateful heart. Over time, these moments bring
+          clarity, balance and a deep sense of calm.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== PRACTICES: three cards ===== -->
+    <section id="practices" class="section section-tint">
+      <div class="container">
+        <h2>Daily Practices</h2>
+        <div class="cards">
+
+          <article class="card">
+            <div class="card-icon">&#9788;</div>
+            <h3>Meditation</h3>
+            <p>Sit comfortably, close your eyes and follow your breath. Even five minutes a day can quiet a busy mind.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">&#10048;</div>
+            <h3>Yoga</h3>
+            <p>Gentle movement joins body and breath. Stretch, balance and release tension while staying present.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">&#9825;</div>
+            <h3>Gratitude</h3>
+            <p>Each evening, name three things you are thankful for. Gratitude turns what we have into enough.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== QUOTES: original uplifting lines ===== -->
+    <section id="quotes" class="section">
+      <div class="container narrow">
+        <h2>Words to Reflect On</h2>
+
+        <blockquote>
+          Peace is not found by escaping the world, but by resting in the stillness within it.
+        </blockquote>
+
+        <blockquote>
+          Every breath is a small invitation to begin again.
+        </blockquote>
+
+        <blockquote>
+          A calm mind sees clearly, and a kind heart walks lightly.
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT: simple form (no backend, display only) ===== -->
+    <section id="contact" class="section section-tint">
+      <div class="container narrow">
+        <h2>Get in Touch</h2>
+        <p class="center">Share your thoughts or questions. We would love to hear from you.</p>
+
+        <form class="contact-form" action="#" method="post">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Inner Peace. All rights reserved.</p>
+    <p class="footer-note">May you be calm, kind and well.</p>
+  </footer>
+
+</body>
+</html>
